@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1e34dyg4lr2d"]
+
+[ext_resource type="Script" path="res://Scenes/PauseMenu.gd" id="1_hrf4p"]
+[ext_resource type="PackedScene" uid="uid://dmbdo7754ouas" path="res://Components/MenuButton.tscn" id="2_quv6j"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hrf4p")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Tower Defense Game"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ReturnButton" parent="CenterContainer/VBoxContainer" instance=ExtResource("2_quv6j")]
+layout_mode = 2
+buttonText = "Return to Game"
+
+[node name="ExitButton" parent="CenterContainer/VBoxContainer" instance=ExtResource("2_quv6j")]
+layout_mode = 2
+buttonText = "Exit to Main Menu"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

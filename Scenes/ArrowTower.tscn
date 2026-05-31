@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bprc1v6arip6b"]
+
+[ext_resource type="Script" uid="uid://f7rlk015465w" path="res://Scenes/ArrowTower.gd" id="1_x006v"]
+[ext_resource type="Shader" uid="uid://ystggrieina8" path="res://Assets/TowerRange.gdshader" id="2_57glg"]
+[ext_resource type="Script" uid="uid://d0wy37ur65gy6" path="res://Scripts/TowerStateMachine.gd" id="3_8wqb7"]
+[ext_resource type="Script" uid="uid://da17a65n7ile5" path="res://Scripts/States/Searching.gd" id="4_paqky"]
+[ext_resource type="Script" uid="uid://cxoromvvsf38t" path="res://Scripts/States/Firing.gd" id="5_8wqb7"]
+[ext_resource type="Script" uid="uid://b6t4ih8rv4wwn" path="res://Scripts/TowerStateMachineState.gd" id="6_8wqb7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7a2g"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7a2g"]
+render_priority = 0
+shader = ExtResource("2_57glg")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_x006v"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x006v"]
+
+[node name="Node3D" type="Node3D" unique_id=1809385473]
+script = ExtResource("1_x006v")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1029358667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51049805, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D" unique_id=9764869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36108398, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D" unique_id=1718860695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_i7a2g")
+
+[node name="RangeIndicator" type="MeshInstance3D" parent="." unique_id=1064530168]
+material_override = SubResource("ShaderMaterial_i7a2g")
+mesh = SubResource("PlaneMesh_x006v")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=2032338611]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 2, 0)
+enabled = false
+shape = SubResource("CylinderShape3D_x006v")
+collision_mask = 4
+
+[node name="StateMachine" type="Node" parent="." unique_id=1611187782 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("3_8wqb7")
+starting_state = NodePath("Searching")
+metadata/_custom_type_script = "uid://d0wy37ur65gy6"
+
+[node name="Searching" type="Node" parent="StateMachine" unique_id=1960392082 node_paths=PackedStringArray("firing_state")]
+script = ExtResource("4_paqky")
+firing_state = NodePath("../Firing")
+metadata/_custom_type_script = "uid://b6t4ih8rv4wwn"
+
+[node name="Firing" type="Node" parent="StateMachine" unique_id=13261471 node_paths=PackedStringArray("search_state")]
+script = ExtResource("5_8wqb7")
+search_state = NodePath("../Searching")
+metadata/_custom_type_script = "uid://b6t4ih8rv4wwn"
+
+[node name="Cooldown" type="Node" parent="StateMachine" unique_id=1626931876]
+script = ExtResource("6_8wqb7")
+metadata/_custom_type_script = "uid://b6t4ih8rv4wwn"
+
+[connection signal="mouse_entered" from="CSGBox3D/StaticBody3D" to="." method="_on_static_body_3d_mouse_entered"]
+[connection signal="mouse_exited" from="CSGBox3D/StaticBody3D" to="." method="_on_static_body_3d_mouse_exited"]

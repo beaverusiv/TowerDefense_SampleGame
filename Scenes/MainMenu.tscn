@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://cijh4wgbjp2vc"]
+
+[ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="1_hr8o5"]
+[ext_resource type="Texture2D" uid="uid://04y7ba6of47f" path="res://Assets/Images/MainMenuBackground.jpg" id="2_x8ld8"]
+[ext_resource type="Theme" uid="uid://ib6hsco4226f" path="res://Assets/Themes/CelticHand_68px.tres" id="3_mvc5b"]
+[ext_resource type="PackedScene" uid="uid://dmbdo7754ouas" path="res://Components/MenuButton.tscn" id="4_jtlu2"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_hr8o5")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_x8ld8")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1102.0
+offset_bottom = 598.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="GameTitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_mvc5b")
+text = "Tower Defense Game"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="StartButton" parent="MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("4_jtlu2")]
+layout_mode = 2
+buttonText = "Start Game"
+
+[node name="OptionsButton" parent="MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("4_jtlu2")]
+layout_mode = 2
+buttonText = "Options"
+
+[node name="ExitButton" parent="MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("4_jtlu2")]
+layout_mode = 2
+buttonText = "Exit Game"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

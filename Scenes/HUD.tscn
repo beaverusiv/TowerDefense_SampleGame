@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dru48rcxsje3u"]
+
+[ext_resource type="Script" uid="uid://baofbpi8gfalx" path="res://Scripts/Hud.gd" id="1_ci845"]
+[ext_resource type="Texture2D" uid="uid://dmhji4luknk0u" path="res://Assets/Images/BuildArrowTower.png" id="1_e1hu7"]
+[ext_resource type="Texture2D" uid="uid://dqrjslogiejyx" path="res://Assets/Images/BuildSlowTower.png" id="2_5tyn1"]
+[ext_resource type="PackedScene" uid="uid://b53iel441f2c6" path="res://Scenes/BuildMenuTooltip.tscn" id="2_iwfmc"]
+
+[node name="Hud" type="Control" unique_id=258104617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ci845")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1952877429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=2004992822]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/margin_right = 10
+
+[node name="BuildMenuTooltip" parent="HBoxContainer/MarginContainer" unique_id=794169050 instance=ExtResource("2_iwfmc")]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1497900113]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=571071508]
+layout_mode = 2
+text = "Build Menu"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer" unique_id=291105113]
+layout_mode = 2
+columns = 2
+
+[node name="BuildArrowTowerButton" type="TextureButton" parent="HBoxContainer/VBoxContainer/GridContainer" unique_id=159506958]
+layout_mode = 2
+texture_normal = ExtResource("1_e1hu7")
+
+[node name="BuildSlowTowerButton" type="TextureButton" parent="HBoxContainer/VBoxContainer/GridContainer" unique_id=165166698]
+layout_mode = 2
+texture_normal = ExtResource("2_5tyn1")
+
+[connection signal="mouse_entered" from="HBoxContainer/VBoxContainer/GridContainer/BuildArrowTowerButton" to="." method="_on_build_arrow_tower_button_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/VBoxContainer/GridContainer/BuildArrowTowerButton" to="." method="_on_build_arrow_tower_button_mouse_exited"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/GridContainer/BuildArrowTowerButton" to="." method="_on_build_arrow_tower_button_pressed"]
+[connection signal="mouse_entered" from="HBoxContainer/VBoxContainer/GridContainer/BuildSlowTowerButton" to="." method="_on_build_slow_tower_button_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/VBoxContainer/GridContainer/BuildSlowTowerButton" to="." method="_on_build_slow_tower_button_mouse_exited"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/GridContainer/BuildSlowTowerButton" to="." method="_on_build_slow_tower_button_pressed"]

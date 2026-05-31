@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://coegnfbxhraow"]
+
+[ext_resource type="Script" uid="uid://bnpcgir0xsflr" path="res://Scenes/SlowTower.gd" id="1_hajd1"]
+[ext_resource type="Shader" uid="uid://ystggrieina8" path="res://Assets/TowerRange.gdshader" id="2_h3mt7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nj1w"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1nj1w"]
+render_priority = 0
+shader = ExtResource("2_h3mt7")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hajd1"]
+
+[node name="SlowTower" type="Node3D" unique_id=612586301]
+script = ExtResource("1_hajd1")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1564478886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5231323, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGSphere3D" unique_id=561824269]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGSphere3D/StaticBody3D" unique_id=1111453476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1nj1w")
+
+[node name="RangeIndicator" type="MeshInstance3D" parent="." unique_id=1322783335]
+material_override = SubResource("ShaderMaterial_1nj1w")
+mesh = SubResource("PlaneMesh_hajd1")
+skeleton = NodePath("")
+
+[connection signal="mouse_entered" from="CSGSphere3D/StaticBody3D" to="." method="_on_static_body_3d_mouse_entered"]
+[connection signal="mouse_exited" from="CSGSphere3D/StaticBody3D" to="." method="_on_static_body_3d_mouse_exited"]

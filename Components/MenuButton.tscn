@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dmbdo7754ouas"]
+
+[ext_resource type="Texture2D" uid="uid://df2yg0c706kuw" path="res://Assets/Images/MenuButtonBackground.jpg" id="1_sr5bf"]
+[ext_resource type="Texture2D" uid="uid://c6bl4e4mmsypr" path="res://Assets/Images/MenuButtonBackgroundPressed.png" id="2_6bhm4"]
+[ext_resource type="Texture2D" uid="uid://ce2jfp4qukj7b" path="res://Assets/Images/MenuButtonBackgroundHover.jpg" id="3_fvj3i"]
+[ext_resource type="Script" path="res://Components/MenuButton.gd" id="4_dtjcn"]
+
+[node name="MenuButton" type="TextureButton"]
+texture_normal = ExtResource("1_sr5bf")
+texture_pressed = ExtResource("2_6bhm4")
+texture_hover = ExtResource("3_fvj3i")
+script = ExtResource("4_dtjcn")
+
+[node name="ButtonLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+horizontal_alignment = 1
+vertical_alignment = 1

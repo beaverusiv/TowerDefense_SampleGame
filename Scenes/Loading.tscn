@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck7i0vfrm82vq"]
+
+[ext_resource type="Script" uid="uid://k76cjixt8rbp" path="res://Scripts/Loading.gd" id="1_nsl2i"]
+
+[node name="Loading" type="Node2D"]
+script = ExtResource("1_nsl2i")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Loading"

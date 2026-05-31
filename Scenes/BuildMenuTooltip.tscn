@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://b53iel441f2c6"]
+
+[ext_resource type="Script" uid="uid://en3q07vosind" path="res://Scripts/BuildMenuTooltip.gd" id="1_ss2xf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mngi6"]
+bg_color = Color(0.939029, 0.852177, 0.812771, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.0239188, 0.355258, 0.425503, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="BuildMenuTooltip" type="PanelContainer"]
+custom_minimum_size = Vector2(300, 120)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_right = 150.0
+offset_bottom = 131.0
+grow_horizontal = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mngi6")
+script = ExtResource("1_ss2xf")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="TowerNameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+text = "THE TOWER"
+horizontal_alignment = 1
+
+[node name="TowerCostLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "THE COST"
+
+[node name="TowerRangeLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "THE RANGE"
+
+[node name="TowerBuildTimeLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "THE TIME"
+
+[node name="TowerDescriptionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "THE DESCRIPTION"
+autowrap_mode = 2

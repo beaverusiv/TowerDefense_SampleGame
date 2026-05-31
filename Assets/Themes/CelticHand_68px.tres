@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ib6hsco4226f"]
+
+[ext_resource type="FontFile" uid="uid://dbu3v0yjpcfla" path="res://Assets/CelticHand.ttf" id="1_0v3ik"]
+
+[resource]
+default_font = ExtResource("1_0v3ik")
+default_font_size = 68

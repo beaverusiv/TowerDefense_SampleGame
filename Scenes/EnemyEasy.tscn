@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cwl30fks4ksho"]
+
+[ext_resource type="Script" uid="uid://d0j71gu130v35" path="res://Components/EnemyEasy.gd" id="1_rtkrq"]
+[ext_resource type="Texture2D" uid="uid://c0s0w8jj0cqco" path="res://Assets/Images/barHorizontal_red_mid 200.png" id="3_cnyon"]
+[ext_resource type="Texture2D" uid="uid://b0k4unaia2wkb" path="res://Assets/Images/barHorizontal_green_mid 200.png" id="5_7khin"]
+[ext_resource type="Script" uid="uid://8hasdqseby3x" path="res://Scripts/StateMachine.gd" id="5_cnyon"]
+[ext_resource type="Script" uid="uid://mddrajf1hot4" path="res://Scripts/States/Walking.gd" id="6_yuhsy"]
+[ext_resource type="Script" uid="uid://uwpiwjlwr3fh" path="res://Scripts/States/Hit.gd" id="7_7khin"]
+[ext_resource type="Script" uid="uid://damifi0icyf2a" path="res://Scripts/States/Dying.gd" id="8_tfvwo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ptcdm"]
+radius = 0.792066
+height = 2.71006
+
+[node name="EnemyEasy" type="CharacterBody3D" unique_id=181669845]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_rtkrq")
+
+[node name="Barbarian" type="CSGCylinder3D" parent="." unique_id=400032378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9433594, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1487382637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0755005, 1.09308, -0.145752)
+shape = SubResource("CapsuleShape3D_ptcdm")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=276955162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4771118, 0)
+billboard = 1
+fixed_size = true
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D" unique_id=676023424]
+transparent_bg = true
+handle_input_locally = false
+oversampling = false
+size = Vector2i(60, 8)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Sprite3D/SubViewport" unique_id=1292541014]
+custom_minimum_size = Vector2(60, 8)
+layout_direction = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = ExtResource("3_cnyon")
+texture_progress = ExtResource("5_7khin")
+
+[node name="StateMachine" type="Node" parent="." unique_id=587686719 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("5_cnyon")
+starting_state = NodePath("Walking")
+
+[node name="Walking" type="Node" parent="StateMachine" unique_id=533879287 node_paths=PackedStringArray("dying_state")]
+script = ExtResource("6_yuhsy")
+dying_state = NodePath("../Dying")
+
+[node name="Hit" type="Node" parent="StateMachine" unique_id=1945567127]
+script = ExtResource("7_7khin")
+
+[node name="Dying" type="Node" parent="StateMachine" unique_id=923205033]
+script = ExtResource("8_tfvwo")
